@@ -14,38 +14,111 @@ test_that("whether ind_gw_recharge works", {
 
 })
 
-# helper to calculate the score for a drained or undrained field
-gwr_drain_test <- function(B_DRAIN, ...){
-  ind_gw_recharge(
-    B_LU_BRP = 265,
-    D_PSP = 300,
-    D_WRI_K = 50,
-    B_DRAIN = B_DRAIN,
-    B_SC_WENR = 'Zeer beperkt',
-    D_SE = 1,
-    ...
-  )
-}
-
 test_that("B_DRAIN reduces the score without groundwater level input", {
-  expect_no_warning(gwr_drain_test(TRUE))
-  expect_lt(gwr_drain_test(TRUE), gwr_drain_test(FALSE))
+  expect_no_warning(
+    ind_gw_recharge(
+      B_LU_BRP = 265,
+      D_PSP = 300,
+      D_WRI_K = 50,
+      B_DRAIN = TRUE,
+      B_SC_WENR = 'Zeer beperkt',
+      D_SE = 1
+    )
+  )
+  expect_lt(
+    object =
+      ind_gw_recharge(
+        B_LU_BRP = 265,
+        D_PSP = 300,
+        D_WRI_K = 50,
+        B_DRAIN = TRUE,
+        B_SC_WENR = 'Zeer beperkt',
+        D_SE = 1
+      ),
+    expected =
+      ind_gw_recharge(
+        B_LU_BRP = 265,
+        D_PSP = 300,
+        D_WRI_K = 50,
+        B_DRAIN = FALSE,
+        B_SC_WENR = 'Zeer beperkt',
+        D_SE = 1
+      )
+  )
 })
 
 test_that("deprecated B_GWL_GHG gives a warning and does not affect the score", {
   expect_warning(
-    gwr_drain_test(TRUE, B_GWL_GHG = 40),
+    ind_gw_recharge(
+      B_LU_BRP = 265,
+      D_PSP = 300,
+      D_WRI_K = 50,
+      B_DRAIN = TRUE,
+      B_SC_WENR = 'Zeer beperkt',
+      D_SE = 1,
+      B_GWL_GHG = 40
+    ),
     regexp = 'B_GWL_GHG.*deprecated'
   )
-  expect_equal(suppressWarnings(gwr_drain_test(TRUE, B_GWL_GHG = 250)), gwr_drain_test(TRUE))
+  expect_equal(
+    object = suppressWarnings(
+      ind_gw_recharge(
+        B_LU_BRP = 265,
+        D_PSP = 300,
+        D_WRI_K = 50,
+        B_DRAIN = TRUE,
+        B_SC_WENR = 'Zeer beperkt',
+        D_SE = 1,
+        B_GWL_GHG = 250
+      )
+    ),
+    expected =
+      ind_gw_recharge(
+        B_LU_BRP = 265,
+        D_PSP = 300,
+        D_WRI_K = 50,
+        B_DRAIN = TRUE,
+        B_SC_WENR = 'Zeer beperkt',
+        D_SE = 1
+      )
+  )
 })
 
 test_that("deprecated B_GWL_CLASS gives a warning and does not affect the score", {
   expect_warning(
-    gwr_drain_test(TRUE, B_GWL_CLASS = 'IIIb'),
+    ind_gw_recharge(
+      B_LU_BRP = 265,
+      D_PSP = 300,
+      D_WRI_K = 50,
+      B_DRAIN = TRUE,
+      B_SC_WENR = 'Zeer beperkt',
+      D_SE = 1,
+      B_GWL_CLASS = 'IIIb'
+    ),
     regexp = 'B_GWL_CLASS.*deprecated'
   )
-  expect_equal(suppressWarnings(gwr_drain_test(TRUE, B_GWL_CLASS = 'VIII')), gwr_drain_test(TRUE))
+  expect_equal(
+    object = suppressWarnings(
+      ind_gw_recharge(
+        B_LU_BRP = 265,
+        D_PSP = 300,
+        D_WRI_K = 50,
+        B_DRAIN = TRUE,
+        B_SC_WENR = 'Zeer beperkt',
+        D_SE = 1,
+        B_GWL_CLASS = 'VIII'
+      )
+    ),
+    expected =
+      ind_gw_recharge(
+        B_LU_BRP = 265,
+        D_PSP = 300,
+        D_WRI_K = 50,
+        B_DRAIN = TRUE,
+        B_SC_WENR = 'Zeer beperkt',
+        D_SE = 1
+      )
+  )
 })
 
 test_that("Groundwater recharge is correctly modified with a target by ind_gw_target", {
