@@ -56,6 +56,11 @@ calc_waterstressindex <- function(B_HELP_WENR, B_LU_BRP, B_GWL_CLASS, WSI = 'wat
   
   # merge with crop and waterstress tables
   dt <- merge(dt, crops.obic[, list(crop_code, crop_waterstress )], by.x = "B_LU_BRP", by.y = "crop_code")
+  checkmate::assert_subset(
+    unique(dt$crop_waterstress),
+    choices = c('natuur', 'overig', unique(waterstress.obic$cropname)),
+    empty.ok = FALSE
+  )
   dt <- merge(dt, waterstress.obic,
               by.x = c('B_HELP_WENR','crop_waterstress','B_GWL_CLASS'), 
               by.y = c('soilunit','cropname','B_GWL_CLASS'),
